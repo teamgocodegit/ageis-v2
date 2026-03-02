@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Aegis — Integrity Engine",
+  "version": "2.0.0",
+  "description": "Real-time behavioral integrity modeling for online assessments.",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "alarms"
+  ],
+
+  "host_permissions": ["<all_urls>"],
+
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "storage/db.js",
+        "engine/integrity_engine.js",
+        "engine/escalation_engine.js",
+        "content/digital_monitor.js",
+        "content/session_coordinator.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+
+  "action": {
+    "default_popup": "ui/popup.html",
+    "default_title": "Aegis",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["ui/dashboard.html", "ui/styles.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
